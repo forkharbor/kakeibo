@@ -118,12 +118,14 @@ function addTransaction() {
 }
 
 function bulkDeleteTransactions() {
+  const filterMonth = document.getElementById('filter-month').value;
   const filterBankId = document.getElementById('filter-bank').value;
   const filterType = document.getElementById('filter-type').value;
 
   let { banks, transactions } = loadData();
 
   let targets = [...transactions];
+  if (filterMonth) targets = targets.filter(t => t.date && t.date.startsWith(`${filterMonth}-`));
   if (filterBankId) targets = targets.filter(t => t.bankId === filterBankId);
   if (filterType) targets = targets.filter(t => t.type === filterType);
 
@@ -132,7 +134,7 @@ function bulkDeleteTransactions() {
     return;
   }
 
-  const label = filterBankId || filterType ? '表示中の' : 'すべての';
+  const label = filterMonth || filterBankId || filterType ? '表示中の' : 'すべての';
   if (!confirm(`${label}取引 ${targets.length}件 を削除しますか？`)) return;
 
   // 削除前の残高を initialBalance に反映して残高を維持する
@@ -265,10 +267,29 @@ function renderSummary() {
 
 function renderHistory() {
   const { banks, transactions } = loadData();
+  const filterMonthSelect = document.getElementById('filter-month');
+  const selectedMonth = filterMonthSelect.value;
   const filterBankId = document.getElementById('filter-bank').value;
   const filterType = document.getElementById('filter-type').value;
 
+  const months = [...new Set(transactions
+    .filter(t => /^\d{4}-\d{2}-\d{2}$/.test(t.date))
+    .map(t => t.date.slice(0, 7))
+  )].sort().reverse();
+  filterMonthSelect.innerHTML = '<option value="">すべての月</option>';
+  months.forEach(month => {
+    const option = document.createElement('option');
+    option.value = month;
+    const [year, monthNumber] = month.split('-');
+    option.textContent = `${year}年${Number(monthNumber)}月`;
+    filterMonthSelect.appendChild(option);
+  });
+  filterMonthSelect.value = months.includes(selectedMonth) ? selectedMonth : '';
+
   let filtered = [...transactions];
+  if (filterMonthSelect.value) {
+    filtered = filtered.filter(t => t.date && t.date.startsWith(`${filterMonthSelect.value}-`));
+  }
   if (filterBankId) filtered = filtered.filter(t => t.bankId === filterBankId);
   if (filterType) filtered = filtered.filter(t => t.type === filterType);
 

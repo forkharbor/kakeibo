@@ -72,6 +72,9 @@
     <section class="card" id="section-history">
       <h2>取引履歴</h2>
       <div class="filter-row">
+        <select id="filter-month" onchange="renderHistory()" aria-label="表示する月">
+          <option value="">すべての月</option>
+        </select>
         <select id="filter-bank">
           <option value="">すべての口座</option>
         </select>
@@ -139,6 +142,6 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=monthly-history"></script>
 </body>
 </html>
