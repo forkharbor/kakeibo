@@ -360,66 +360,41 @@ tr:hover td {
   -webkit-overflow-scrolling: touch;
 }
 
-/* 天気ウィジェット */
-.weather-row {
+/* 月別収支 */
+.monthly-totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.monthly-total {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid #d2eaf6;
+  border-radius: 8px;
+  background: #f3fbff;
 }
 
-.weather-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.weather-title {
+.monthly-total span {
+  color: #60839a;
   font-size: 0.8rem;
-  color: #8a97b0;
 }
 
-.weather-condition {
-  font-size: 1rem;
-  color: #e0e6f0;
-  font-weight: bold;
+.monthly-total strong {
+  font-size: 1.05rem;
 }
 
-.weather-temp {
-  font-size: 0.95rem;
-  color: #93c5fd;
+.income-total strong,
+.balance-total strong {
+  color: #168653;
 }
 
-.weather-precip {
-  font-size: 0.8rem;
-  color: #a0aec0;
-}
-
-.weather-umbrella {
-  font-size: 0.95rem;
-  font-weight: bold;
-  padding: 8px 16px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-
-.umbrella-yes {
-  background: #1e3a5a;
-  color: #60a5fa;
-  border: 1px solid #3a6090;
-}
-
-.umbrella-no {
-  background: #1a3a2a;
-  color: #4ade80;
-  border: 1px solid #2a6040;
-}
-
-.weather-loading,
-.weather-error {
-  font-size: 0.85rem;
-  color: #8a97b0;
+.expense-total strong,
+.balance-total strong.negative {
+  color: #dc3555;
 }
 
 /* ── スマホ対応 ── */
@@ -462,6 +437,10 @@ tr:hover td {
     width: 100%;
   }
 
+  .monthly-totals {
+    grid-template-columns: 1fr;
+  }
+
   .form-row {
     flex-direction: column;
   }
@@ -500,9 +479,6 @@ header {
 .form-grid label,
 .summary-total-label,
 .summary-card .bank-name,
-.weather-title,
-.weather-loading,
-.weather-error,
 .empty-message {
   color: #60839a;
 }
@@ -545,8 +521,7 @@ button:hover {
   border-color: #d2eaf6;
 }
 
-#bank-list li .bank-info,
-.weather-precip {
+#bank-list li .bank-info {
   color: #55798f;
 }
 
@@ -556,8 +531,7 @@ button:hover {
 }
 
 .summary-total-amount,
-.summary-card .balance,
-.weather-temp {
+.summary-card .balance {
   color: #2385ba;
 }
 
@@ -572,22 +546,6 @@ td {
 
 tr:hover td {
   background: #f3fbff;
-}
-
-.weather-condition {
-  color: #193653;
-}
-
-.umbrella-yes {
-  background: #e0f4fd;
-  color: #2385ba;
-  border-color: #93cce4;
-}
-
-.umbrella-no {
-  background: #e7f7ee;
-  color: #258b58;
-  border-color: #b3e1c7;
 }
 
 .btn-edit {
