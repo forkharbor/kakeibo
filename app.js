@@ -426,6 +426,17 @@ function escapeHtml(str) {
 // 今日の日付をデフォルトにセット
 document.getElementById('input-date').value = new Date().toISOString().split('T')[0];
 
+// 日付欄全体と、それを囲むラベルからカレンダーを開く
+document.querySelectorAll('input[type="date"]').forEach(input => {
+  input.addEventListener('click', () => {
+    try {
+      input.showPicker?.();
+    } catch {
+      // ブラウザが呼び出しを制限している場合は標準の操作に任せる
+    }
+  });
+});
+
 // Firestoreリアルタイム同期 & localStorageからの自動移行
 docRef.onSnapshot(snap => {
   const data = snap.exists ? (snap.data() || { banks: [], transactions: [] }) : { banks: [], transactions: [] };
