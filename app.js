@@ -423,19 +423,13 @@ function escapeHtml(str) {
 // 初期化
 // ============================================================
 
-// 今日の日付をデフォルトにセット
-document.getElementById('input-date').value = new Date().toISOString().split('T')[0];
-
-// 日付欄全体と、それを囲むラベルからカレンダーを開く
-document.querySelectorAll('input[type="date"]').forEach(input => {
-  input.addEventListener('click', () => {
-    try {
-      input.showPicker?.();
-    } catch {
-      // ブラウザが呼び出しを制限している場合は標準の操作に任せる
-    }
-  });
-});
+// 初期値とカレンダーの「今日」はどちらも端末の現地日付を使う
+function localDateValue(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+document.getElementById('input-date').value = localDateValue(new Date());
 
 // Firestoreリアルタイム同期 & localStorageからの自動移行
 docRef.onSnapshot(snap => {
